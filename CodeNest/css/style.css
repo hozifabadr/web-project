@@ -1,0 +1,326 @@
+/* ===== ملف التنسيق الرئيسي (CSS) ===== */
+
+/* المتغيرات (Variables) - بنغير الألوان من مكان واحد */
+:root {
+  --main-color: #2a7f86;     /* تيل هادي */
+  --dark-color: #1d5c63;     /* نسخة أغمق */
+  --second-color: #ffd166;   /* أصفر ناعم للتمييز */
+  --soft-bg: #f3f8f8;        /* خلفية فاتحة مريحة */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* خلفية الموقع في الوضع الفاتح بس */
+[data-bs-theme="light"] body {
+  background-color: var(--soft-bg);
+}
+
+/* ===== Animations (Keyframes) ===== */
+
+/* ظهور من تحت لفوق */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* حركة طفو لفوق وتحت */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-15px); }
+}
+
+/* نبض */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(42, 127, 134, 0.6); }
+  70%  { box-shadow: 0 0 0 15px rgba(42, 127, 134, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(42, 127, 134, 0); }
+}
+
+/* هزة خفيفة */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-12deg); }
+  75%      { transform: rotate(12deg); }
+}
+
+/* ----- Navbar ----- */
+.navbar {
+  background-color: var(--main-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+.navbar-brand {
+  transition: transform 0.3s;
+}
+.navbar-brand:hover {
+  transform: scale(1.08);
+}
+.navbar .nav-link {
+  color: white !important;
+  position: relative;
+  transition: color 0.3s;
+}
+/* خط بيظهر تحت اللينك لما نقف عليه */
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background-color: var(--second-color);
+  transition: all 0.3s;
+}
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  width: 70%;
+  left: 15%;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--second-color) !important;
+}
+.dropdown-item {
+  transition: padding-left 0.3s, background-color 0.3s;
+}
+.dropdown-item:hover {
+  padding-left: 1.5rem;
+  background-color: var(--soft-bg);
+  color: var(--dark-color);
+}
+
+/* ----- Buttons: حركة لما نقف عليها وندوس ----- */
+.btn {
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+.btn:active {
+  transform: scale(0.95);
+  box-shadow: none;
+}
+
+.btn-main {
+  background-color: var(--main-color);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.btn-main:hover {
+  background-color: var(--dark-color);
+  color: white;
+}
+/* لمعة بتعدي على الزرار */
+.btn-main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: skewX(-25deg);
+  transition: left 0.6s;
+}
+.btn-main:hover::after {
+  left: 130%;
+}
+
+/* ----- Hero (الجزء الكبير اللي فوق) ----- */
+.hero {
+  background: linear-gradient(135deg, var(--main-color), var(--dark-color));
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+  overflow: hidden;
+}
+.hero h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  animation: fadeUp 1s ease both;
+}
+.hero p {
+  animation: fadeUp 1s ease 0.3s both;
+}
+.hero .btn {
+  animation: fadeUp 1s ease 0.6s both;
+}
+.hero-emoji {
+  font-size: 4rem;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ----- Carousel ----- */
+.slide {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  font-size: 1.5rem;
+}
+.slide-1 { background-color: #e08a4b; }
+.slide-2 { background-color: #3a8fb7; }
+.slide-3 { background-color: #4c9f70; }
+
+/* ----- Cards ----- */
+.feature-icon {
+  font-size: 3rem;
+  display: inline-block;
+  transition: transform 0.4s;
+}
+.card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeUp 0.7s ease both;   /* كل كارت بيظهر بحركة */
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+.card:hover .feature-icon {
+  transform: scale(1.25) rotate(8deg);
+}
+
+/* ----- Counters ----- */
+.counter-box {
+  background-color: var(--dark-color);
+  color: white;
+  padding: 40px 0;
+}
+.counter-box h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--second-color);
+}
+
+/* ----- Reveal: العنصر بيظهر لما نوصله بالسكرول ----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----- Footer ----- */
+footer {
+  background-color: #1f2d30;
+  color: #b8c4c6;
+  padding: 30px 0;
+}
+footer a {
+  color: var(--second-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+footer a:hover {
+  color: white;
+}
+
+/* ----- زرار الرجوع لفوق ----- */
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  z-index: 99;
+  animation: pulse 2s infinite;
+}
+
+/* ----- عنوان الصفحات الداخلية ----- */
+.page-title {
+  background: linear-gradient(135deg, var(--main-color), var(--dark-color));
+  color: white;
+  padding: 40px 0;
+  text-align: center;
+}
+.page-title h1 {
+  animation: fadeUp 0.8s ease both;
+}
+
+/* ----- Table: صف بيتلون لما نقف عليه ----- */
+.table tbody tr {
+  transition: background-color 0.3s;
+}
+
+/* ----- Pricing ----- */
+.price-card.popular {
+  border: 3px solid var(--main-color);
+  animation: fadeUp 0.7s ease both, pulse 2.5s infinite 1s;
+}
+.price-number {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+/* ----- Gallery ----- */
+.tile {
+  height: 160px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
+  transition: transform 0.35s, box-shadow 0.35s;
+  animation: fadeUp 0.7s ease both;
+}
+.tile span {
+  font-size: 1rem;
+  margin-top: 5px;
+}
+.tile:hover {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+.tile:hover .big-emoji {
+  animation: wiggle 0.5s;
+}
+
+/* ----- Blog ----- */
+.like-btn {
+  transition: transform 0.2s;
+}
+.like-btn.liked {
+  background-color: #e5586d;
+  border-color: #e5586d;
+  color: white;
+}
+
+/* ----- Quiz ----- */
+.option-label {
+  display: block;
+  padding: 10px 15px;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s, transform 0.2s;
+}
+.option-label:hover {
+  border-color: var(--main-color);
+  transform: translateX(6px);
+}
+.option-label.correct {
+  background-color: #d1f0dc;
+  border-color: #4c9f70;
+  color: #1c4d32;
+}
+.option-label.wrong {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+  color: #58151c;
+}
