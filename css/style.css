@@ -1,9 +1,11 @@
+/* ===== ملف التنسيق الرئيسي (CSS) ===== */
 
+/* المتغيرات (Variables) - بنغير الألوان من مكان واحد */
 :root {
-  --main-color: #2a7f86;    
-  --dark-color: #1d5c63;     
-  --second-color: #ffd166;   
-  --soft-bg: #f3f8f8;       
+  --main-color: #2a7f86;     /* تيل هادي */
+  --dark-color: #1d5c63;     /* نسخة أغمق */
+  --second-color: #ffd166;   /* أصفر ناعم للتمييز */
+  --soft-bg: #f3f8f8;        /* خلفية فاتحة مريحة */
 }
 
 body {
@@ -11,37 +13,40 @@ body {
   scroll-behavior: smooth;
 }
 
-
+/* خلفية الموقع في الوضع الفاتح بس */
 [data-bs-theme="light"] body {
   background-color: var(--soft-bg);
 }
 
+/* ===== Animations (Keyframes) ===== */
+
+/* ظهور من تحت لفوق */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-
+/* حركة طفو لفوق وتحت */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-15px); }
 }
 
-
+/* نبض */
 @keyframes pulse {
   0%   { box-shadow: 0 0 0 0 rgba(42, 127, 134, 0.6); }
   70%  { box-shadow: 0 0 0 15px rgba(42, 127, 134, 0); }
   100% { box-shadow: 0 0 0 0 rgba(42, 127, 134, 0); }
 }
 
-
+/* هزة خفيفة */
 @keyframes wiggle {
   0%, 100% { transform: rotate(0); }
   25%      { transform: rotate(-12deg); }
   75%      { transform: rotate(12deg); }
 }
 
-/*Navbar*/
+/* ----- Navbar ----- */
 .navbar {
   background-color: var(--main-color);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
@@ -55,10 +60,11 @@ body {
 .navbar .nav-link {
   color: white !important;
   position: relative;
-  width: fit-content;  
+  width: fit-content;   /* عرض اللينك على قد الكلمة بس (مهم للموبايل) */
   transition: color 0.3s;
 }
-
+/* خط بيظهر تحت الكلمة لما نقف عليها
+   بنستخدم ::before عشان ::after بتاع Bootstrap هو سهم الـ dropdown */
 .navbar .nav-link::before {
   content: "";
   position: absolute;
@@ -71,10 +77,11 @@ body {
 }
 .navbar .nav-link:hover::before,
 .navbar .nav-link.active::before {
+  /* الموبايل: اللينك مفيهوش padding جنبي، فالخط بعرض الكلمة كلها */
   left: 0;
   width: 100%;
 }
-
+/* الكمبيوتر: اللينك فيه padding 0.5rem من كل جنب */
 @media (min-width: 992px) {
   .navbar .nav-link:hover::before,
   .navbar .nav-link.active::before {
@@ -95,7 +102,7 @@ body {
   color: var(--dark-color);
 }
 
-
+/* ----- Buttons: حركة لما نقف عليها وندوس ----- */
 .btn {
   transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
 }
@@ -118,7 +125,7 @@ body {
   background-color: var(--dark-color);
   color: white;
 }
-
+/* لمعة بتعدي على الزرار */
 .btn-main::after {
   content: "";
   position: absolute;
@@ -134,7 +141,7 @@ body {
   left: 130%;
 }
 
-
+/* ----- Hero (الجزء الكبير اللي فوق) ----- */
 .hero {
   background: linear-gradient(135deg, var(--main-color), var(--dark-color));
   color: white;
@@ -159,7 +166,7 @@ body {
   animation: float 3s ease-in-out infinite;
 }
 
-
+/* ----- Carousel ----- */
 .slide {
   height: 280px;
   display: flex;
@@ -173,7 +180,7 @@ body {
 .slide-2 { background-color: #3a8fb7; }
 .slide-3 { background-color: #4c9f70; }
 
-
+/* ----- Cards ----- */
 .feature-icon {
   font-size: 3rem;
   display: inline-block;
@@ -183,7 +190,7 @@ body {
   border: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s, box-shadow 0.3s;
-  animation: fadeUp 0.7s ease both;  
+  animation: fadeUp 0.7s ease both;   /* كل كارت بيظهر بحركة */
 }
 .card:hover {
   transform: translateY(-8px);
@@ -205,7 +212,7 @@ body {
   color: var(--second-color);
 }
 
-
+/* ----- Reveal: العنصر بيظهر لما نوصله بالسكرول ----- */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
@@ -216,7 +223,7 @@ body {
   transform: translateY(0);
 }
 
-/*Footer*/
+/* ----- Footer ----- */
 footer {
   background-color: #1f2d30;
   color: #b8c4c6;
@@ -231,7 +238,7 @@ footer a:hover {
   color: white;
 }
 
-
+/* ----- زرار الرجوع لفوق ----- */
 #topBtn {
   position: fixed;
   bottom: 20px;
@@ -241,6 +248,7 @@ footer a:hover {
   animation: pulse 2s infinite;
 }
 
+/* ----- عنوان الصفحات الداخلية ----- */
 .page-title {
   background: linear-gradient(135deg, var(--main-color), var(--dark-color));
   color: white;
@@ -251,15 +259,20 @@ footer a:hover {
   animation: fadeUp 0.8s ease both;
 }
 
-
+/* ----- Table: صف بيتلون لما نقف عليه ----- */
 .table tbody tr {
   transition: background-color 0.3s;
 }
 
-
-.price-card.popular {
-  border: 3px solid var(--main-color);
-  animation: fadeUp 0.7s ease both, pulse 2.5s infinite 1s;
+/* ----- Pricing ----- */
+.price-card {
+  border: 3px solid transparent;   /* الإطار موجود دايماً عشان الكروت ما تتحركش */
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+/* الخطة المختارة (active): إطار ونبض */
+.price-card.selected {
+  border-color: var(--main-color);
+  animation: pulse 2.5s infinite;
 }
 .price-number {
   font-size: 3rem;
@@ -267,7 +280,7 @@ footer a:hover {
   color: var(--main-color);
 }
 
-/* Gallery  */
+/* ----- Gallery ----- */
 .tile {
   height: 160px;
   border-radius: 12px;
@@ -293,7 +306,7 @@ footer a:hover {
   animation: wiggle 0.5s;
 }
 
-/* Blog*/
+/* ----- Blog ----- */
 .like-btn {
   transition: transform 0.2s;
 }
@@ -303,7 +316,7 @@ footer a:hover {
   color: white;
 }
 
-/*Quiz*/
+/* ----- Quiz ----- */
 .option-label {
   display: block;
   padding: 10px 15px;
