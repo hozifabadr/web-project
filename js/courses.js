@@ -1,6 +1,4 @@
-// ===== كود صفحة الكورسات =====
 
-// Array of Objects: قايمة الكورسات
 var courses = [
   { id: 1, title: "HTML for Beginners",   category: "HTML",       price: 20, icon: "📄", desc: "Learn tags, links, images, lists, tables and forms." },
   { id: 2, title: "HTML Forms & Tables",  category: "HTML",       price: 25, icon: "📝", desc: "Build forms and tables the right way." },
@@ -12,15 +10,14 @@ var courses = [
   { id: 8, title: "Bootstrap Components", category: "Bootstrap",  price: 35, icon: "🧰", desc: "Navbar, cards, modal, carousel and more." }
 ];
 
-// المتغيرات اللي بنحتاجها
-var currentCategory = "All";   // القسم المختار
-var myList = [];               // الكورسات اللي المستخدم اشترك فيها
 
+var currentCategory = "All";   
+var myList = [];               
 var coursesList = document.getElementById("coursesList");
 var searchBox = document.getElementById("searchBox");
 var noResult = document.getElementById("noResult");
 
-// ----- 1) عرض الكورسات (Function + Loop) -----
+
 function showCourses(list) {
   coursesList.innerHTML = "";
 
@@ -43,7 +40,7 @@ function showCourses(list) {
       '</div>';
   }
 
-  // لو مفيش نتايج نظهر الرسالة
+  
   if (list.length === 0) {
     noResult.classList.remove("d-none");
   } else {
@@ -51,7 +48,7 @@ function showCourses(list) {
   }
 }
 
-// ----- 2) الفلترة بالقسم + البحث -----
+
 function applyFilter() {
   var text = searchBox.value.toLowerCase();
   var result = [];
@@ -72,10 +69,10 @@ function filterCourses(category) {
   applyFilter();
 }
 
-// Event: كل ما المستخدم يكتب في البحث
+
 searchBox.addEventListener("keyup", applyFilter);
 
-// ----- 3) نافذة التفاصيل (Bootstrap Modal) -----
+
 function showDetails(id) {
   var course = findCourse(id);
 
@@ -89,7 +86,7 @@ function showDetails(id) {
   modal.show();
 }
 
-// دالة بتدور على كورس بالـ id
+
 function findCourse(id) {
   for (var i = 0; i < courses.length; i++) {
     if (courses[i].id === id) {
@@ -98,11 +95,11 @@ function findCourse(id) {
   }
 }
 
-// ----- 4) الاشتراك في كورس -----
+
 function enroll(id) {
   var course = findCourse(id);
 
-  // نتأكد إنه مش مشترك قبل كده (if/else)
+  
   for (var i = 0; i < myList.length; i++) {
     if (myList[i].id === id) {
       showMessage("You already enrolled in " + course.title, "warning");
@@ -115,13 +112,13 @@ function enroll(id) {
   showMyCourses();
 }
 
-// ----- 5) حذف كورس من القايمة -----
+
 function removeCourse(index) {
   myList.splice(index, 1);
   showMyCourses();
 }
 
-// ----- 6) عرض جدول كورساتي وحساب الإجمالي -----
+
 function showMyCourses() {
   var tbody = document.getElementById("myCourses");
   var total = 0;
@@ -145,7 +142,7 @@ function showMyCourses() {
   document.getElementById("totalPrice").textContent = "$" + total;
 }
 
-// ----- 7) رسالة تنبيه (Bootstrap Alert) بتختفي بعد 3 ثواني -----
+
 function showMessage(text, type) {
   var box = document.getElementById("msgBox");
   box.innerHTML = '<div class="alert alert-' + type + ' mt-3">' + text + "</div>";
@@ -155,5 +152,5 @@ function showMessage(text, type) {
   }, 3000);
 }
 
-// أول ما الصفحة تفتح نعرض كل الكورسات
+
 showCourses(courses);

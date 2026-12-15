@@ -1,4 +1,4 @@
-// ===== كود صفحة المدونة: زرار اللايك =====
+
 
 var likeButtons = document.querySelectorAll(".like-btn");
 
@@ -8,7 +8,6 @@ for (var i = 0; i < likeButtons.length; i++) {
     var count = Number(counter.textContent);
 
     if (this.classList.contains("liked")) {
-      // لو عامل لايك قبل كده نشيله
       count = count - 1;
       this.classList.remove("liked");
     } else {

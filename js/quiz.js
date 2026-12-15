@@ -1,6 +1,4 @@
-// ===== كود صفحة الكويز =====
 
-// الأسئلة: answer هو رقم الإجابة الصح (بيبدأ من 0)
 var questions = [
   { q: "Which tag is used to create a link?",        options: ["<img>", "<a>", "<p>", "<div>"],                                   answer: 1 },
   { q: "Which CSS property changes the text color?", options: ["font-color", "text-style", "color", "background"],               answer: 2 },
@@ -14,7 +12,7 @@ var submitBtn = document.getElementById("submitBtn");
 var resetBtn = document.getElementById("resetBtn");
 var result = document.getElementById("result");
 
-// عرض الأسئلة
+
 function showQuiz() {
   quizBox.innerHTML = "";
 
@@ -37,7 +35,7 @@ function showQuiz() {
   resetBtn.classList.add("d-none");
 }
 
-// تصحيح الإجابات
+
 function checkAnswers() {
   var score = 0;
   var unanswered = 0;
@@ -50,7 +48,7 @@ function checkAnswers() {
     }
   }
 
-  // لازم يجاوب على كل الأسئلة الأول
+
   if (unanswered > 0) {
     result.innerHTML = '<div class="alert alert-warning">Please answer all questions (' + unanswered + " left).</div>";
     return;
@@ -61,7 +59,7 @@ function checkAnswers() {
     var chosenIndex = Number(chosen.value);
     var right = questions[i].answer;
 
-    // نلون الإجابة الصح بالأخضر
+ 
     document.getElementById("opt-" + i + "-" + right).classList.add("correct");
 
     if (chosenIndex === right) {
@@ -74,7 +72,7 @@ function checkAnswers() {
   showResult(score);
 }
 
-// عرض النتيجة
+
 function showResult(score) {
   var percent = (score / questions.length) * 100;
   var message = "";
