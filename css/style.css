@@ -60,10 +60,12 @@ body {
 .navbar .nav-link {
   color: white !important;
   position: relative;
+  width: fit-content;   /* عرض اللينك على قد الكلمة بس (مهم للموبايل) */
   transition: color 0.3s;
 }
-/* خط بيظهر تحت اللينك لما نقف عليه */
-.navbar .nav-link::after {
+/* خط بيظهر تحت الكلمة لما نقف عليها
+   بنستخدم ::before عشان ::after بتاع Bootstrap هو سهم الـ dropdown */
+.navbar .nav-link::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -73,10 +75,19 @@ body {
   background-color: var(--second-color);
   transition: all 0.3s;
 }
-.navbar .nav-link:hover::after,
-.navbar .nav-link.active::after {
-  width: 70%;
-  left: 15%;
+.navbar .nav-link:hover::before,
+.navbar .nav-link.active::before {
+  /* الموبايل: اللينك مفيهوش padding جنبي، فالخط بعرض الكلمة كلها */
+  left: 0;
+  width: 100%;
+}
+/* الكمبيوتر: اللينك فيه padding 0.5rem من كل جنب */
+@media (min-width: 992px) {
+  .navbar .nav-link:hover::before,
+  .navbar .nav-link.active::before {
+    left: 0.5rem;
+    width: calc(100% - 1rem);
+  }
 }
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
